@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title th:remove="tag">Danh sách Homestay</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Danh sách Homestay</h1>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Tên</th>
+                    <th scope="col">City ID</th>
+                    <th scope="col">Phòng</th>
+                    <th scope="col">Nhà tắm</th>
+                    <th scope="col">Giá (USD/night)</th>
+                    <th scope="col">Cập nhật</th>
+                    <th scope="col">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="h,iterStat : ${homestays}">
+                    <th scope="row" th:text="${iterStat.index + 1}">1</th>
+                    <td th:text="${h.name}">Homestay name</td>
+                    <td th:text="${h.cityId}">1</td>
+                    <td th:text="${h.bedrooms}">1</td>
+                    <td th:text="${h.bathrooms}">1</td>
+                    <td th:text="${#numbers.formatDecimal(h.price,1,2)}">15.00</td>
+                    <td th:text="${h.updatedAt}">2025-01-01</td>
+                    <td>
+                        <a th:href="@{'/homestays/' + ${h.id}}" class="btn btn-sm btn-primary">Xem</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(homestays)}" class="mt-4">
+        <div class="alert alert-info">Không có homestay nào để hiển thị.</div>
+    </div>
+</div>
+</body>
+</html>
