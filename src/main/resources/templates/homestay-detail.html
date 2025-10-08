@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title th:remove="tag">Chi tiết Homestay</title>
+</head>
+<body>
+<div th:fragment="content">
+    <a href="/homestays" class="btn btn-link">← Quay lại danh sách</a>
+    <div class="card mt-3">
+        <div class="card-body">
+            <h4 th:text="${homestay != null ? homestay.name : 'Không tìm thấy'}">Homestay name</h4>
+            <p class="text-muted" th:text="${homestay != null ? 'Giá: ' + #numbers.formatDecimal(homestay.price,1,2) + ' USD/night' : ''}">Price</p>
+            <p th:text="${homestay != null ? homestay.description : ''}">Description</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
