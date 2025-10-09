@@ -14,8 +14,12 @@ public class Homestay {
 
     private String name;
 
-    @Column(name = "city_id")
+    @Column(name = "city_id", insertable = false, updatable = false)
     private Integer cityId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "city_id")
+    private City city;
 
     private Integer bedrooms;
 
@@ -55,6 +59,15 @@ public class Homestay {
 
     public void setCityId(Integer cityId) {
         this.cityId = cityId;
+    }
+
+    public City getCity() {
+        return city;
+    }
+
+    public void setCity(City city) {
+        this.city = city;
+        this.cityId = city != null ? city.getId() : null;
     }
 
     public Integer getBedrooms() {
