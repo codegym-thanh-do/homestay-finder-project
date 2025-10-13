@@ -70,6 +70,11 @@ public class HomestayServiceImpl implements HomestayService {
     }
 
     @Override
+    public void deleteById(Long id) {
+        homestayRepository.deleteById(id);
+    }
+
+    @Override
     public City findCityById(Integer id) {
         return cityRepository.findById(id).orElse(null);
     }

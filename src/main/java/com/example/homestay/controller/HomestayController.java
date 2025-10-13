@@ -163,6 +163,18 @@ public class HomestayController {
         return "redirect:/homestays";
     }
 
+    @PostMapping("/homestays/{id}/delete")
+    public String deleteHomestay(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        Homestay h = homestayService.findById(id);
+        if (h == null) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Homestay không tồn tại");
+            return "redirect:/homestays";
+        }
+        homestayService.deleteById(id);
+        redirectAttributes.addFlashAttribute("successMessage", "Xóa homestay thành công");
+        return "redirect:/homestays";
+    }
+
     @GetMapping("/")
     public String home(Model model,
                        @RequestParam(name = "page", required = false, defaultValue = "0") int page,

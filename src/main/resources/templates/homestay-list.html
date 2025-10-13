@@ -74,6 +74,7 @@
                         <td>
                             <a th:href="@{/homestays/{id}(id=${h.id})}" class="btn btn-sm btn-primary">Xem</a>
                             <a th:href="@{/homestays/{id}/edit(id=${h.id})}" class="btn btn-sm btn-outline-secondary ms-2">Sửa</a>
+                            <button type="button" class="btn btn-sm btn-danger ms-2" data-bs-toggle="modal" data-bs-target="#deleteModal" th:attr="data-id=${h.id}, data-name=${h.name}">Xóa</button>
                         </td>
                     </tr>
                 </tbody>
@@ -100,6 +101,45 @@
                 </li>
             </ul>
         </nav>
+
+        <!-- Delete confirmation modal -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Xác nhận xóa</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Bạn có chắc chắn muốn xóa homestay: <strong id="deleteTargetName">&nbsp;</strong>? Hành động không thể hoàn tác.
+                    </div>
+                    <div class="modal-footer">
+                        <form id="deleteForm" method="post" th:action="@{/homestays/0/delete}">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                var deleteModal = document.getElementById('deleteModal');
+                deleteModal.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget; // Button that triggered the modal
+                    var id = button.getAttribute('data-id');
+                    var name = button.getAttribute('data-name');
+                    var form = document.getElementById('deleteForm');
+                    // set action to correct id
+                    form.setAttribute('action', '/homestays/' + id + '/delete');
+                    var nameEl = document.getElementById('deleteTargetName');
+                    if (nameEl) {
+                        nameEl.textContent = name || '';
+                    }
+                });
+            })();
+        </script>
 </div>
 </body>
 </html>

@@ -28,4 +28,6 @@ public interface HomestayService {
     com.example.homestay.model.City findCityById(Integer id);
 
     Homestay update(Homestay homestay);
+
+    void deleteById(Long id);
 }
