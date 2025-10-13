@@ -25,7 +25,7 @@
                         </tr>
                         <tr>
                             <th scope="row">Thành phố</th>
-                            <td th:text="${homestay != null ? homestay.cityId : '-'}">1</td>
+                            <td th:text="${homestay != null ? (homestay.city != null ? homestay.city.name : homestay.cityId) : '-'}">1</td>
                         </tr>
                         <tr>
                             <th scope="row">Số phòng ngủ</th>

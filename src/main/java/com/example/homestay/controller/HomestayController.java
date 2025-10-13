@@ -6,6 +6,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -61,6 +63,9 @@ public class HomestayController {
     @GetMapping("/homestays/{id}")
     public String homestayDetail(@PathVariable Long id, Model model) {
         Homestay h = homestayService.findById(id);
+        if (h == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Homestay not found");
+        }
         model.addAttribute("homestay", h);
         return "homestay-detail";
     }
