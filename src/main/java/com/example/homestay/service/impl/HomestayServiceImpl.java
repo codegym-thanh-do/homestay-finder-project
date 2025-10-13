@@ -48,4 +48,29 @@ public class HomestayServiceImpl implements HomestayService {
     public Page<Homestay> filter(Integer cityId, String name, Integer bedrooms, Integer bathrooms, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
         return homestayRepository.findAll(HomestaySpecifications.filterBy(cityId, name, bedrooms, bathrooms, minPrice, maxPrice), pageable);
     }
+
+    @Override
+    public Homestay create(Homestay homestay) {
+        // Ensure city relationship is set so city_id is written
+        if (homestay.getCity() == null && homestay.getCityId() != null) {
+            City c = cityRepository.findById(homestay.getCityId()).orElse(null);
+            homestay.setCity(c);
+        }
+        return homestayRepository.save(homestay);
+    }
+
+    @Override
+    public Homestay update(Homestay homestay) {
+        // Expect homestay.id to be set; simply save will perform merge
+        if (homestay.getCity() == null && homestay.getCityId() != null) {
+            City c = cityRepository.findById(homestay.getCityId()).orElse(null);
+            homestay.setCity(c);
+        }
+        return homestayRepository.save(homestay);
+    }
+
+    @Override
+    public City findCityById(Integer id) {
+        return cityRepository.findById(id).orElse(null);
+    }
 }

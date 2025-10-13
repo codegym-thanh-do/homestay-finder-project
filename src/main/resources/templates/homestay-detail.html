@@ -28,11 +28,11 @@
                             <td th:text="${homestay != null ? homestay.cityId : '-'}">1</td>
                         </tr>
                         <tr>
-                            <th scope="row">Phòng</th>
+                            <th scope="row">Số phòng ngủ</th>
                             <td th:text="${homestay != null ? homestay.bedrooms : '-'}">1</td>
                         </tr>
                         <tr>
-                            <th scope="row">Nhà tắm</th>
+                            <th scope="row">Số phòng vệ sinh</th>
                             <td th:text="${homestay != null ? homestay.bathrooms : '-'}">1</td>
                         </tr>
                         <tr>
@@ -42,14 +42,6 @@
                         <tr>
                             <th scope="row">Mô tả</th>
                             <td th:text="${homestay != null ? homestay.description : '-'}">Description</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Ngày tạo</th>
-                            <td th:text="${homestay != null ? homestay.createdAt : '-'}">2025-01-01</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Ngày cập nhật</th>
-                            <td th:text="${homestay != null ? homestay.updatedAt : '-'}">2025-01-02</td>
                         </tr>
                         </tbody>
                     </table>

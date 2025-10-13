@@ -21,4 +21,11 @@ public interface HomestayService {
                           java.math.BigDecimal minPrice,
                           java.math.BigDecimal maxPrice,
                           Pageable pageable);
+
+    Homestay create(Homestay homestay);
+
+    // Find a city by id (helper for create flow)
+    com.example.homestay.model.City findCityById(Integer id);
+
+    Homestay update(Homestay homestay);
 }

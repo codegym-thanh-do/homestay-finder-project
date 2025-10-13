@@ -10,6 +10,12 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.example.homestay.dto.HomestayForm;
+import com.example.homestay.model.City;
+import java.time.LocalDateTime;
 
 @Controller
 public class HomestayController {
@@ -57,6 +63,99 @@ public class HomestayController {
         Homestay h = homestayService.findById(id);
         model.addAttribute("homestay", h);
         return "homestay-detail";
+    }
+
+    @GetMapping("/homestays/new")
+    public String newHomestayForm(Model model) {
+        if (!model.containsAttribute("homestayForm")) {
+            model.addAttribute("homestayForm", new HomestayForm());
+        }
+        model.addAttribute("cities", homestayService.findAllCities());
+        return "homestay-new";
+    }
+
+    @GetMapping("/homestays/{id}/edit")
+    public String editHomestayForm(@PathVariable Long id, Model model) {
+        Homestay h = homestayService.findById(id);
+        if (h == null) {
+            return "redirect:/homestays";
+        }
+        HomestayForm form = new HomestayForm();
+        form.setId(h.getId());
+        form.setName(h.getName());
+        form.setCityId(h.getCityId());
+        form.setBedrooms(h.getBedrooms());
+        form.setBathrooms(h.getBathrooms());
+        form.setDescription(h.getDescription());
+        form.setPrice(h.getPrice());
+        model.addAttribute("homestayForm", form);
+        model.addAttribute("cities", homestayService.findAllCities());
+        return "homestay-edit";
+    }
+
+    @PostMapping("/homestays")
+    public String createHomestay(@org.springframework.web.bind.annotation.ModelAttribute("homestayForm") @jakarta.validation.Valid HomestayForm form,
+                                 BindingResult bindingResult,
+                                 RedirectAttributes redirectAttributes,
+                                 Model model) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("cities", homestayService.findAllCities());
+            return "homestay-new";
+        }
+
+        Homestay h = new Homestay();
+        h.setName(form.getName());
+        // set the city relationship so the FK (city_id) is populated
+        if (form.getCityId() != null) {
+            City c = homestayService.findCityById(form.getCityId());
+            h.setCity(c);
+        }
+        h.setBedrooms(form.getBedrooms());
+        h.setBathrooms(form.getBathrooms());
+        // set price
+        if (form.getPrice() != null) {
+            h.setPrice(form.getPrice());
+        }
+        h.setDescription(form.getDescription());
+        h.setCreatedAt(LocalDateTime.now());
+        h.setUpdatedAt(LocalDateTime.now());
+
+        Homestay saved = homestayService.create(h);
+        redirectAttributes.addFlashAttribute("successMessage", "Tạo homestay thành công");
+        return "redirect:/homestays";
+    }
+
+    @PostMapping("/homestays/{id}")
+    public String updateHomestay(@PathVariable Long id,
+                                 @org.springframework.web.bind.annotation.ModelAttribute("homestayForm") @jakarta.validation.Valid HomestayForm form,
+                                 BindingResult bindingResult,
+                                 RedirectAttributes redirectAttributes,
+                                 Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("cities", homestayService.findAllCities());
+            return "homestay-edit";
+        }
+        Homestay h = homestayService.findById(id);
+        if (h == null) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Homestay không tồn tại");
+            return "redirect:/homestays";
+        }
+
+        h.setName(form.getName());
+        if (form.getCityId() != null) {
+            City c = homestayService.findCityById(form.getCityId());
+            h.setCity(c);
+        }
+        h.setBedrooms(form.getBedrooms());
+        h.setBathrooms(form.getBathrooms());
+        h.setPrice(form.getPrice());
+        h.setDescription(form.getDescription());
+        h.setUpdatedAt(java.time.LocalDateTime.now());
+
+        homestayService.update(h);
+        redirectAttributes.addFlashAttribute("successMessage", "Cập nhật homestay thành công");
+        return "redirect:/homestays";
     }
 
     @GetMapping("/")
